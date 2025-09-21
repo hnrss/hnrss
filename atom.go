@@ -51,6 +51,7 @@ func NewAtom(results *AlgoliaSearchResponse, op *OutputParams) *Atom {
 			Published: Timestamp("atom", hit.GetCreatedAt()),
 			Links: []AtomLink{
 				{hit.GetURL(op.LinkTo), "alternate", ""},
+				{hit.GetPermalink(), "replies", "text/html"},
 			},
 			Author: hit.Author,
 		}

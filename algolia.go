@@ -17,8 +17,16 @@ const (
 	algoliaSearchURL = "https://hn.algolia.com/api/v1/search_by_date?"
 )
 
+type userAgentTransport struct{ rt http.RoundTripper }
+
+func (t userAgentTransport) RoundTrip(r *http.Request) (*http.Response, error) {
+	r.Header.Set("User-Agent", "")
+	return t.rt.RoundTrip(r)
+}
+
 var algoliaClient = http.Client{
-	Timeout: 10 * time.Second,
+	Timeout:   10 * time.Second,
+	Transport: userAgentTransport{rt: http.DefaultTransport},
 }
 
 type AlgoliaSearchResponse struct {
